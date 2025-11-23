@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Custom Topic Feed - Options</title>
+    <link rel="stylesheet" href="options.css">
+</head>
+<body>
+    <div class="options-container">
+        <div class="options-header">
+            <h1>  Custom Topic Feed - Options</h1>
+            <p>Configure your YouTube Data API key and extension settings</p>
+        </div>
+        
+        <div class="options-content">
+            <!-- API Key Section -->
+            <div class="section">
+                <h2>📋 YouTube Data API v3 Configuration</h2>
+                <div class="api-key-section">
+                    <div class="input-group">
+                        <label for="apiKeyInput">YouTube Data API v3 Key:</label>
+                        <div class="input-with-button">
+                            <input type="password" id="apiKeyInput" placeholder="Paste your YouTube Data API v3 key here">
+                            <button type="button" id="toggleApiKey" class="btn btn-secondary">👁️</button>
+                        </div>
+                        <small>
+                            Don't have an API key? 
+                            <a href="https://console.cloud.google.com/apis/credentials" target="_blank">Get one from Google Cloud Console</a>
+                        </small>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button id="saveApiKeyBtn" class="btn btn-primary">Save API Key</button>
+                        <button id="testApiKeyBtn" class="btn btn-secondary">Test API Key</button>
+                        <button id="clearApiKeyBtn" class="btn btn-danger">Clear API Key</button>
+                    </div>
+                    
+                    <div id="apiKeyStatus" class="status-message"></div>
+                </div>
+            </div>
+            
+            <!-- Instructions Section -->
+            <div class="section">
+                <h2>📝 Setup Instructions</h2>
+                <div class="instructions">
+                    <div class="instruction-step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3>Create a Google Cloud Project</h3>
+                            <p>Go to <a href="https://console.cloud.google.com/" target="_blank">Google Cloud Console</a> and create a new project or select an existing one.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="instruction-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3>Enable YouTube Data API v3</h3>
+                            <p>In the Google Cloud Console, go to "APIs & Services" > "Library" and search for "YouTube Data API v3". Click on it and press "Enable".</p>
+                        </div>
+                    </div>
+                    
+                    <div class="instruction-step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3>Create API Credentials</h3>
+                            <p>Go to "APIs & Services" > "Credentials" and click "Create Credentials" > "API Key".</p>
+                        </div>
+                    </div>
+                    
+                    <div class="instruction-step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h3>Restrict Your API Key (Recommended)</h3>
+                            <p>Click on your API key to edit it. Under "API restrictions", select "Restrict key" and choose "YouTube Data API v3".</p>
+                            <p>Under "Website restrictions", add <code>https://www.googleapis.com/*</code></p>
+                        </div>
+                    </div>
+                    
+                    <div class="instruction-step">
+                        <div class="step-number">5</div>
+                        <div class="step-content">
+                            <h3>Copy and Paste</h3>
+                            <p>Copy your API key and paste it in the field above, then click "Save API Key".</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Settings Import/Export Section -->
+            <div class="section">
+                <h2>⚙️ Settings Management</h2>
+                <div class="settings-management">
+                    <div class="button-group">
+                        <button id="exportSettingsBtn" class="btn btn-secondary">Export Settings</button>
+                        <button id="importSettingsBtn" class="btn btn-secondary">Import Settings</button>
+                    </div>
+                    <input type="file" id="importFileInput" accept=".json" style="display: none;">
+                    <div id="settingsStatus" class="status-message"></div>
+                </div>
+            </div>
+            
+            <!-- Quota Information Section -->
+            <div class="section">
+                <h2>📊 API Quota Information</h2>
+                <div class="quota-info">
+                    <div class="info-card">
+                        <h3>Free Tier Limits</h3>
+                        <ul>
+                            <li>10,000 quota units per day</li>
+                            <li>Search requests: ~100 units each</li>
+                            <li>Video details requests: ~1 unit each</li>
+                            <li>Approximately 80-100 searches per day</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3>Tips to Save Quota</h3>
+                        <ul>
+                            <li>Use specific keywords instead of broad terms</li>
+                            <li>Set lower "Videos per load" in popup (12 instead of 36)</li>
+                            <li>Avoid refreshing the feed frequently</li>
+                            <li>Use the collapse feature when not actively browsing</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="options-footer">
+            <p>Custom Topic Feed Extension v1.0</p>
+            <p>This extension uses the YouTube Data API v3 to fetch videos based on your custom topics.</p>
+        </div>
+    </div>
+    
+    <script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+ICON PLACEHOLDER - Replace with actual PNG icons
+
+For the extension to work properly, you need to create PNG icon files with the following specifications:
+
+icon16.png:
+- Size: 16x16 pixels
+- Format: PNG
+- Use: Toolbar icon (small)
+- Design: Simple, recognizable icon (target/feed symbol)
+
+icon48.png:
+- Size: 48x48 pixels  
+- Format: PNG
+- Use: Extension management page
+- Design: Detailed version of the 16px icon
+
+icon128.png:
+- Size: 128x128 pixels
+- Format: PNG
+- Use: Chrome Web Store (if published)
+- Design: High-quality version with details
+
+Suggested design: A target symbol ( ) or feed/list icon that represents "custom topic feed"
+
+You can:
+1. Create these icons using any image editor (GIMP, Photoshop, Canva, etc.)
+2. Use online icon generators
+3. Convert emoji to PNG (  target emoji works well)
+4. Use free icon resources like:
+   - icons8.com
+   - flaticon.com
+   - fontawesome.com
+
+Once created, replace this file with the actual icon16.png
